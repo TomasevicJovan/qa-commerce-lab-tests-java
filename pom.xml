@@ -33,6 +33,9 @@
     <sonar.test.exclusions>src/test/java/**/*</sonar.test.exclusions>
     <sonar.java.binaries>target/test-classes</sonar.java.binaries>
     <sonar.java.libraries>${settings.localRepository}/**/*.jar</sonar.java.libraries>
+    <!-- Coverage measures how much of an application its tests run. This project is the tests, so there is
+         nothing to cover: the quality gate's coverage condition is left out instead of failing on 0%. -->
+    <sonar.coverage.exclusions>**/*</sonar.coverage.exclusions>
   </properties>
 
   <dependencies>
