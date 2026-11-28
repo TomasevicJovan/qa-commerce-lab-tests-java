@@ -1,6 +1,7 @@
 # qa-commerce-lab-tests-java
 
 [![Tests](https://github.com/TomasevicJovan/qa-commerce-lab-tests-java/actions/workflows/tests.yml/badge.svg)](https://github.com/TomasevicJovan/qa-commerce-lab-tests-java/actions/workflows/tests.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=TomasevicJovan_qa-commerce-lab-tests-java&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=TomasevicJovan_qa-commerce-lab-tests-java)
 
 BDD test automation in Java for **FORMA**, a practice online shop ([qa-commerce-lab](https://github.com/TomasevicJovan/qa-commerce-lab)). Built with Selenium WebDriver, Cucumber, JUnit Platform and REST Assured on Java 21.
 
@@ -110,6 +111,8 @@ CI always starts from fresh data.
 
 [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs on every push to `main`, on pull requests, nightly and manually. It starts the shop with Docker (all services and Kafka) and runs the scenarios, taking the demo account from repository secrets. It uploads the HTML report and the JUnit results, and publishes the report to GitHub Pages from `main`. A branch tests the shop branch with the same name, if one exists.
 
+A second job runs [SonarQube Cloud](https://sonarcloud.io/summary/new_code?id=TomasevicJovan_qa-commerce-lab-tests-java) on every pull request and on `main`, with the Sonar Maven plugin (`./mvnw test-compile sonar:sonar`). All code here lives under `src/test`, so `pom.xml` tells Sonar to analyse it as regular code: it is checked with the full rule set rather than the reduced one for test code. Coverage is left out of the quality gate, because this project is the tests: there is no application code here for it to measure.
+
 ## Tech stack
 
-Java 21 · Maven · Selenium WebDriver 4 · Cucumber 8 · JUnit Platform 6 · PicoContainer · REST Assured 6 · Jackson · Datafaker · AssertJ · GitHub Actions · GitHub Pages
+Java 21 · Maven · Selenium WebDriver 4 · Cucumber 8 · JUnit Platform 6 · PicoContainer · REST Assured 6 · Jackson · Datafaker · AssertJ · GitHub Actions · GitHub Pages · SonarQube Cloud
